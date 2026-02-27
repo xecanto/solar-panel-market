@@ -1,0 +1,42 @@
+# Terminal 1 — backend
+cd /opt/solar_panel/backend
+/opt/solar_panel/.venv/bin/flask --app wsgi run --port 5000 --debug
+
+# Terminal 2 — frontend
+cd /opt/solar_panel/frontend
+npm run dev        # reads root .env via dotenv-cli
+
+
+
+-- 1) Create user (role) with password
+CREATE USER solar_user WITH PASSWORD '12340';
+
+-- 2) Create database owned by that user
+CREATE DATABASE solar_market OWNER solar_user;
+
+-- 3) (Recommended) Ensure the user can do everything on that DB
+GRANT ALL PRIVILEGES ON DATABASE solar_market TO solar_user;
+
+-- 4) (Optional, recommended) Let user create objects in public schema
+\c solar_market
+GRANT ALL ON SCHEMA public TO solar_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO solar_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO solar_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO solar_user;
+
+
+
+Entity	Count
+Users	11 (1 admin, 5 shop owners, 5 customers)
+Shops	6 (Lahore ×3, Karachi ×2, Islamabad ×1)
+Products	35 (panels, inverters, batteries, mounting, wiring, services)
+Reviews	15 (with ratings 3–5)
+Favorites	10
+Demo credentials to log in:
+
+Role	Email	Password
+Admin	admin@solarmart.pk	Admin@123
+Shop Owner	bilal@solarsolutions.pk	Shop@123
+Shop Owner	nadia@islamabadsolar.pk	Shop@123
+Customer	ahmed@gmail.com	Test@123
+Customer	sara@gmail.com	Test@123
